@@ -70,12 +70,20 @@ Clone this repository to your local machine (e.g., `C:\github\[project-name]`). 
 ### 3. Install Dependencies
 Install the required libraries to run this project:
 
-```sh
-# To install only the core production dependencies:
-pip install -r requirements.txt
+Python 3.11. `.venv` is the WSL environment. `venv` is the Windows environment. Create the one for the OS you are using, then install the development requirements (they include the production requirements):
 
-# To install all development tools (like JupyterLab) as well:
-pip install -r requirements-dev.txt
+```sh
+# WSL / Linux
+uv venv --python 3.11 --seed .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+```
+
+```bat
+REM Windows
+uv venv --python 3.11 --seed venv
+venv\Scripts\activate
+python -m pip install -r requirements-dev.txt
 ```
 
 ### 4. Run Local Checks
@@ -108,4 +116,4 @@ Please refer to [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for specific i
 ## Point of Contact
 
 * **Project Owner:** Colin T. Stiles | cts@tinandtopo.com
-* **Last Updated:** 2026-10-07
+* **Last Updated:** 2026-12-03
