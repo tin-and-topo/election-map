@@ -57,6 +57,47 @@ This project follows the standard `tin+topo` template structure to keep data, ex
 └── requirements.txt       # Python dependencies (pandas, geopandas, arcgis, etc.)
 ```
 
+## Development environments
+
+The same setup script, `scripts/setup.sh`, prepares Codespaces, Cursor cloud agents, CI, and a local dev container. Node is pinned to 26.15.1 in `.nvmrc` and `.node-version`. GitHub Pages still publishes the repository root from the default branch; the local preview build writes `dist/` only for checks and the forwarded preview.
+
+```bash
+bash scripts/setup.sh
+bash scripts/preview.sh
+```
+
+That serves the VoteReady preview at http://127.0.0.1:8080/. Rebuild with `npm run build` and recheck HTML plus internal links with `npm run check`.
+
+### Phone: GitHub Codespaces
+
+1. In the phone browser, open this repository on GitHub.
+2. Choose **Code**, then **Codespaces**, then create a codespace on the branch you want.
+3. Wait for the container to finish `scripts/setup.sh`. The site preview starts on port 8080.
+4. Open the **Ports** tab and open port 8080 in the browser. The forwarded address looks like `https://<codespace>-8080.app.github.dev`.
+
+Codespaces uses `.devcontainer/devcontainer.json`. Keep the codespace stopped when you are not using it.
+
+### Cursor cloud agents
+
+`.cursor/environment.json` runs `scripts/setup.sh` and starts the site preview on port 8080. Agents can rebuild with `bash scripts/with-node.sh node scripts/build-site.mjs` and recheck with `bash scripts/with-node.sh node scripts/check-site.mjs`.
+
+### Windows PC: WSL2 and Reopen in Container
+
+1. Install Docker Desktop with the WSL2 backend, plus VS Code or Cursor with the Dev Containers extension.
+2. Clone this repository inside the WSL2 filesystem, not under `/mnt/c`.
+3. Open that folder and run **Dev Containers: Reopen in Container**.
+4. After the container starts, open the forwarded port 8080 preview.
+
+The Windows host does not need a separate Node or Python install for this path.
+
+### Secrets
+
+Do not commit secrets or `.env`.
+
+- Copy `.env.example` to a local `.env` only when a notebook or ArcGIS workflow needs those names.
+- GitHub Codespaces, Cursor cloud agents, and CI do not need ArcGIS credentials to build or preview the static site.
+- Production GitHub Pages hosting has no runtime secrets. Keep voter records, tokens, and passwords out of the repository.
+
 ## Getting Started
 
 ### 1. Clone the Repository
@@ -116,4 +157,4 @@ Please refer to [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for specific i
 ## Point of Contact
 
 * **Project Owner:** Colin T. Stiles | cts@tinandtopo.com
-* **Last Updated:** 2026-12-03
+* **Last Updated:** 2026-12-30

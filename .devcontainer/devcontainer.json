@@ -2,8 +2,20 @@
   "name": "tin+topo Environment",
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
   "remoteUser": "vscode",
-
+  "postCreateCommand": "bash scripts/setup.sh",
+  "postStartCommand": "bash scripts/preview.sh --background",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "VoteReady preview",
+      "onAutoForward": "openPreview",
+      "requireLocalPort": false
+    }
+  },
   "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
     "vscode": {
       "extensions": [
         "Anthropic.claude",
@@ -22,7 +34,5 @@
         "ms-azuretools.vscode-containers"
       ]
     }
-  },
-
-  "postCreateCommand": "python -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install --no-cache-dir -r requirements-dev.txt"
+  }
 }
