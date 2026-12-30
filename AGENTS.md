@@ -10,6 +10,15 @@ These instructions apply to Cursor (Grok), Codex, Claude Code, Cline, and Gemini
 - Cursor loads this file and `.cursor/rules/`. Grok CLI also loads `~/.grok/AGENTS.md`.
 - Shared rules belong here. Claude-only notes belong in `CLAUDE.md`.
 
+## Dev environment
+
+- Setup: `bash scripts/setup.sh`. This installs Node 26.15.1 from `.nvmrc` / `.node-version`, runs `npm ci`, and creates `.venv` with `requirements-dev.txt`.
+- Build: `bash scripts/with-node.sh node scripts/build-site.mjs` writes the local preview output to `dist/`. GitHub Pages still publishes the repository root. Do not change the Pages source, build command, or output folder.
+- Test: `bash scripts/with-node.sh node scripts/check-site.mjs` after a build. Keep the existing Python checks: `.venv/bin/ruff check .` and pytest when tests exist.
+- Preview: `bash scripts/preview.sh` serves `dist/` on port 8080. The dev container starts that preview in the background.
+- Secrets: copy names from `.env.example` into a gitignored `.env` only for local ArcGIS or notebook work. Never commit `.env`, tokens, or voter records. The static site and CI do not need those values.
+- Do not rewrite map content or `assets/js/election-data.js` unless the task is an election-data publication. Do not change DNS, hosting, billing, or branch protection.
+
 ## Primary Objective
 
 Make the smallest safe change that satisfies the user's request while preserving the existing repository structure, coding style, and documentation format.
@@ -123,6 +132,7 @@ A task is complete when the requested direct edits are made and the response inc
 ## Python Environment and Commands
 
 - **Python Version:** 3.11 (`.python-version` and `.devcontainer/devcontainer.json`).
+- **Node Version:** 26.15.1 (`.nvmrc`, `.node-version`, and `package.json` engines).
 - **Virtual environments:** `.venv` is the WSL/Linux environment (`bin/python`). `venv` is the Windows environment (`Scripts\python.exe`). Keep both. A virtual environment built on one OS does not run on the other, and both directories are gitignored. Create them with Python 3.11: `uv venv --python 3.11 --seed .venv` in WSL, and `uv venv --python 3.11 --seed venv` in Windows.
 - **Package Manager:** pip from the environment for the OS you are using. Dev tools: ruff (linting) and pytest (when tests exist).
 - **Install Dependencies:** Only when the user asks for setup or approves the install. Use that environment's Python: `python -m pip install -r requirements.txt` (production) and `python -m pip install -r requirements-dev.txt` (development, includes JupyterLab).

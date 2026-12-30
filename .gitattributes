@@ -18,6 +18,14 @@ README text eol=lf
 LICENSE text eol=lf
 NOTICE text eol=lf
 
+# Web and Node
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.nvmrc text eol=lf
+.node-version text eol=lf
+
 # Config files
 *.json text eol=lf
 *.yaml text eol=lf
